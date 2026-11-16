@@ -57,6 +57,7 @@ export default defineGkdApp({
       desc: '长按广告-点击[屏蔽]-点击[不喜欢此条]',
       fastQuery: true,
       activityIds: '.ui.MainActivity',
+      enable: false,
       rules: [
         {
           key: 0,

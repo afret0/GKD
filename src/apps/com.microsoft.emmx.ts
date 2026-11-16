@@ -37,6 +37,7 @@ export default defineGkdApp({
     {
       key: 5,
       name: '功能类-关闭标签页',
+      enable: false,
       rules: [
         {
           fastQuery: true,

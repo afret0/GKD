@@ -525,8 +525,9 @@ export default defineGkdApp({
           excludeActivityIds:
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$', //排除小游戏、子小程序的, 防止阻塞
           matches:
-            '@TextView[width<50 && height<50] -n [visibleToUser=true][text="去看看"]',
+            '[childCount=4] > @TextView[width<50 && height<50] -n [visibleToUser=true][text="去看看"]',
           snapshotUrls: 'https://i.gkd.li/i/23054580',
+          excludeSnapshotUrls: 'https://i.gkd.li/i/34356908', //用 [childCount=4] 排除
         },
         {
           key: 3,
@@ -589,11 +590,12 @@ export default defineGkdApp({
           key: 1,
           name: '①点击[跳过]',
           matches:
-            '@View[id=null][text=null][childCount=0][visibleToUser=true] < ViewGroup[id=null][text=null][childCount=1][index=parent.childCount.minus(1)] <(7,8) ViewGroup <2 ViewGroup < ViewGroup < LinearLayout < RelativeLayout <(1,2) [id="android:id/content"]',
+            '@View[id=null][text=null][childCount=0][visibleToUser=true] < ViewGroup[id=null][text=null][childCount=1][index=parent.childCount.minus(1)] <(5+n) ViewGroup <2 ViewGroup < ViewGroup < LinearLayout < RelativeLayout <(1,2) [id="android:id/content"]',
           exampleUrls: 'https://e.gkd.li/a243e31f-f1b5-4689-8d1a-c53250be651e',
           snapshotUrls: [
             'https://i.gkd.li/i/17141999',
             'https://i.gkd.li/i/28130319',
+            'https://i.gkd.li/i/34788907',
           ],
         },
         {

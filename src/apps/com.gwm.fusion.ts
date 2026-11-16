@@ -21,5 +21,21 @@ export default defineGkdApp({
       ],
       enable: true,
     },
+    {
+      key: 2,
+      name: '功能类-关闭未搜索到车辆提示',
+      desc: '点击蓝牙图标后未搜索到车辆的弹窗, 点击[我知道了]',
+      fastQuery: true,
+      resetMatch: 'app',
+      rules: [
+        {
+          key: 0,
+          anyMatches: '[vid="tv_content"][text^="未搜索到车辆"]',
+          matches:
+            '[vid="tv_green_bold_right"][text="我知道了"][visibleToUser=true]',
+        },
+      ],
+      enable: true,
+    },
   ],
 });

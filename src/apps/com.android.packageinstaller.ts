@@ -171,5 +171,38 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 6,
+      name: '功能类-确认[未查询到此应用的 ICP 核准信息]',
+      matchTime: 10000,
+      resetMatch: 'app',
+      rules: [
+        {
+          fastQuery: true,
+          matches: [
+            'TextView[text*="未查询到此应用的 ICP 核准信息"]',
+            '@Button[text="知道了"] -n Button[text="取消安装"]',
+          ],
+          snapshotUrls: 'https://i.gkd.li/i/34431696',
+          activityIds: '.PackageInstallerActivity',
+        },
+      ],
+    },
+    {
+      key: 7,
+      name: '功能类-[开启安全模式]提示弹窗',
+      desc: '点击[取消]',
+      matchTime: 10000,
+      resetMatch: 'app',
+      rules: [
+        {
+          fastQuery: true,
+          activityIds: '.InstallSuccess',
+          matches: ['TextView[text*="开启安全模式"]', 'Button[text="取消"]'],
+          snapshotUrls: 'https://i.gkd.li/i/34540653',
+          exampleUrls: 'https://e.gkd.li/0f96ada2-22a5-4220-9e8a-54a5d43df254',
+        },
+      ],
+    },
   ],
 });

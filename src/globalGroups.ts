@@ -89,7 +89,7 @@ export default defineGkdGlobalGroups([
       },
     ],
     apps: [...appList.openAdBlackListAppIDs]
-      .map((id) => ({ id, enable: true }))
+      .map((id) => ({ id, enable: false }))
       .concat(
         [...appList.openAdWhiteListAppIDs].map((id) => ({ id, enable: true })),
       ),
@@ -139,7 +139,7 @@ export default defineGkdGlobalGroups([
       },
     ],
     apps: [...appList.updateBlackListAppIDs]
-      .map((id) => ({ id, enable: true }))
+      .map((id) => ({ id, enable: false }))
       .concat(
         [...appList.updateWhiteListAppIDs].map((id) => ({ id, enable: true })),
       ),
@@ -169,7 +169,7 @@ export default defineGkdGlobalGroups([
       },
     ],
     apps: [...appList.yongBlackListAppIDs]
-      .map((id) => ({ id, enable: true }))
+      .map((id) => ({ id, enable: false }))
       .concat(
         [...appList.yongWhiteListAppIDs].map((id) => ({ id, enable: true })),
       ),

@@ -54,6 +54,7 @@ export default defineGkdApp({
       desc: '应用升级界面-自动点击忽略',
       fastQuery: true,
       activityIds: '.ui.UpdateListActivity',
+      enable: false,
       rules: [
         {
           key: 1,
@@ -118,6 +119,7 @@ export default defineGkdApp({
       name: '功能类-自动点击[查看全部升级]',
       desc: '应用升级页面',
       actionMaximum: 1,
+      enable: false,
       rules: [
         {
           fastQuery: true,

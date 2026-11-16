@@ -154,6 +154,7 @@ export default defineGkdApp({
     {
       key: 4,
       name: '局部广告-悬浮广告',
+      enable: false,
       rules: [
         {
           key: 0,

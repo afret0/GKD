@@ -387,6 +387,10 @@ export const openAdBlackListAppIDs = new Set([
   'com.coloros.weather2', // 天气
   'com.yingyonghui.market', // 应用汇 (误触的节点较多 https://i.gkd.li/i/32155468 )
   'com.bambulab.creator', // Bambu Handy 误触 https://i.gkd.li/i/32977389
+  'com.autonavi.minimap', // 高德地图
+  'com.ss.android.ugc.aweme', // 抖音
+  'com.taobao.taobao', // 淘宝
+  'tv.danmaku.bili', // 哔哩哔哩
 ]);
 
 // 更新提示黑名单
@@ -408,6 +412,13 @@ export const updateBlackListAppIDs = new Set([
   'com.zhjy.study', // 智慧职教（不更新会强制退出）
   'com.cmri.universalapp', // 移动爱家 在 https://i.gkd.li/i/26874543 误触(局部广告)了
   'com.hihonor.appmarket', // 荣耀应用市场
+  'com.autonavi.minimap', // 高德地图
+  'com.cainiao.wireless', // 菜鸟
+  'com.sankuai.meituan', // 美团
+  'com.sankuai.meituan.takeoutnew', // 美团外卖
+  'com.ss.android.ugc.aweme', // 抖音
+  'com.taobao.taobao', // 淘宝
+  'tv.danmaku.bili', // 哔哩哔哩
 ]);
 
 // 青少年模式黑名单
@@ -443,6 +454,8 @@ export const yongBlackListAppIDs = new Set([
   'com.One.WoodenLetter', // 一个木函
   'small.wore', // 一句
   'com.coloros.weather2', // 天气
+  'com.ss.android.ugc.aweme', // 抖音
+  'tv.danmaku.bili', // 哔哩哔哩
 ]);
 
 // 全局规则白名单（由于系统应用默认禁用全局规则，所以对系统应用启用白名单模式）

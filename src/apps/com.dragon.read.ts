@@ -246,12 +246,15 @@ export default defineGkdApp({
             left: 'width * 0.77',
             top: 'height * 0.64',
           },
-          matches:
+          anyMatches: [
             '@ViewGroup[visibleToUser=true][height<150][width=prev.width] < [childCount=2] <(2,3) FrameLayout[childCount<4] >7 [vid="ttlive_player_render_view"]',
+            '@ViewGroup[visibleToUser=true][height<150][width=prev.width] -2 [index=0] < FrameLayout[childCount<5] >7 [vid="ttlive_player_render_view"]', //②
+          ],
           snapshotUrls: [
             'https://i.gkd.li/i/27706770',
             'https://i.gkd.li/i/28834344',
             'https://i.gkd.li/i/32435385',
+            'https://i.gkd.li/i/34807130', //②
           ],
           exampleUrls: 'https://e.gkd.li/aef38288-d84b-4e13-8161-ebebc27b822b',
         },
@@ -482,13 +485,17 @@ export default defineGkdApp({
           key: 1,
           name: '①点击[静音]',
           matches:
-            '@ImageView[visibleToUser=true][width>20 && width<93 && height>20 && height<108][right<prev.width.div(3)][bottom<prev.height.div(10)] <<n [id="android:id/content"]',
+            '@ImageView[visibleToUser=true][width>20 && width<93 && height>20 && height<130][right<prev.width.div(3)][bottom<prev.height.div(10)] <<n [id="android:id/content"]',
           /*
            ** 从选择器右侧 [id="android:id/content"] 节点获取屏幕宽高, 限制目标节点位于屏幕左上角
            ** [right<prev.width.div(3)] 表示目标节点的 right 要小于屏幕宽度的 1/3
            ** [bottom<prev.height.div(10)] 表示目标节点的 bottom 要小于屏幕高度的 1/10
            */
-          snapshotUrls: 'https://i.gkd.li/i/28907595',
+          snapshotUrls: [
+            'https://i.gkd.li/i/28907595',
+            'https://i.gkd.li/i/34841008',
+            'https://i.gkd.li/i/34840554',
+          ],
         },
         {
           key: 2,
@@ -500,7 +507,7 @@ export default defineGkdApp({
           matches:
             '@ImageView[width>20 && width<93 && height<0][right<prev.width.div(3)][bottom<prev.height.div(10)] <<n [id="android:id/content"]',
           exampleUrls: 'https://e.gkd.li/d8949efa-e2f7-49d2-a8d7-4837ed349aef',
-          snapshotUrls: 'https://i.gkd.li/i/26528931', // [height<0]
+          snapshotUrls: 'https://i.gkd.li/i/34847712', // [height<0]
         },
       ],
     },
@@ -517,6 +524,33 @@ export default defineGkdApp({
             '[text^="添加到"] +n [childCount=2] > [text="取消"][clickable=true]',
           snapshotUrls: 'https://i.gkd.li/i/28784392',
           exampleUrls: 'https://e.gkd.li/b4cb96bd-0ced-4228-bd4a-a1be162bb75a',
+        },
+      ],
+    },
+    {
+      key: 20,
+      name: '功能类-刷短剧时半自动[不喜听书]',
+      desc: '前提需手动长按小说标签的视频, ①点击[不感兴趣] ②选择[不喜欢听书]',
+      activityIds: '.pages.main.MainFragmentActivity',
+      fastQuery: true,
+      // forcedTime: 10000, // 弹层切换可能没有无障碍事件，开始匹配后主动查询10秒
+      rules: [
+        {
+          key: 0,
+          name: '①点击[不感兴趣]',
+          matches:
+            '@[clickable=true] > TextView[vid="action_text"][text="不感兴趣"][visibleToUser=true]',
+          snapshotUrls: 'https://i.gkd.li/i/34419649',
+          exampleUrls: 'https://e.gkd.li/77dca54c-86b8-40a6-b00a-44e4f8adedf8',
+        },
+        {
+          key: 1,
+          preKeys: [0],
+          name: '②点击[不喜欢听书]',
+          matches:
+            '[text="不喜欢听书"] < @[clickable=true][childCount=1] <n * - [text="选择不喜欢的理由"] <2 View < ComposeView < * < * < [id="android:id/content"]',
+          snapshotUrls: 'https://i.gkd.li/i/34419676',
+          exampleUrls: 'https://e.gkd.li/77dca54c-86b8-40a6-b00a-44e4f8adedf8',
         },
       ],
     },

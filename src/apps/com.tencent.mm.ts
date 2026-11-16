@@ -549,6 +549,7 @@ export default defineGkdApp({
       key: 26,
       name: '功能类-付款后自动点击完成/返回商家',
       fastQuery: true,
+      enable: false,
       rules: [
         {
           key: 0,

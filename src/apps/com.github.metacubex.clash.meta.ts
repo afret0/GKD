@@ -9,6 +9,7 @@ export default defineGkdApp({
       name: '功能类-代理页面自动点击延迟测试',
       matchTime: 10000,
       actionMaximum: 1,
+      enable: false,
       rules: [
         {
           fastQuery: true,
@@ -28,6 +29,7 @@ export default defineGkdApp({
       activityIds: 'com.github.kr328.clash.', //通配
       matchTime: 1200, //防止进app手动关闭梯子时还触发
       resetMatch: 'app', //防止在梯子关闭状态下,由其它界面返回 MainActivity 时还触发
+      enable: false,
       rules: [
         {
           key: 1,
