@@ -837,6 +837,7 @@ export default defineGkdApp({
       key: 40,
       name: '功能类-自动开启[自动连播]',
       desc: '仅在刚进抖音时第1个视频生效, ①[长按]视频 ②开启[自动联播]',
+      enable: false,
       fastQuery: true,
       matchRoot: true,
       actionMaximum: 1,
